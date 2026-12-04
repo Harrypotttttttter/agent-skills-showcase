@@ -1,0 +1,36 @@
+{
+  "id": "kb-distill-agent",
+  "name": "知识库蒸馏代理",
+  "description": "个人/组织知识库与知识蒸馏代理：模型选型必经路、编程大师强制联动、知识分类与检索打分、R-G-R 多轮裁决、写回闭环与自主升级两档",
+  "version": "1.0.0",
+  "categories": ["productivity"],
+  "contracts": {
+    "tools": ["kb_model_gate", "kb_dev_assist", "kb_score", "kb_rgr", "kb_evolve"]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "recommendedPrompts": [
+    "把这次会议的结论沉淀进知识库，决策和口径分开记",
+    "检索项目里关于数据隔离的决定，告诉我当时为什么这么定",
+    "检查知识库卡片缺哪些证据字段，按打分规则列出不能引用的条目"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "autoWriteback": {
+        "type": "boolean",
+        "description": "任务结束自动生成写回卡片骨架（默认 true，固化仍需人确认）"
+      },
+      "scoreThreshold": {
+        "type": "number",
+        "description": "引用充分性阈值（默认 70，低于不得硬编引用）"
+      },
+      "intentModel": {
+        "type": "string",
+        "description": "意图识别小模型端点；留空走规则+顺带判定（是否安装由 kb_model_gate 首次询问用户）"
+      }
+    }
+  }
+}
