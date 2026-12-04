@@ -1,13 +1,27 @@
 {
-  "name": "@harrypotttttttter/kb-distill-agent",
+  "name": "@harrypotttttttter/kb-distill-agent-runtime",
   "version": "1.0.0",
   "description": "个人/组织知识库与知识蒸馏代理插件：三层知识架构、分类打分、R-G-R、模型选型必经路、编程大师联动、自主升级",
   "type": "module",
   "license": "MIT",
-  "keywords": ["openclaw", "plugin", "knowledge-base", "distillation", "rag", "agent"],
-  "files": ["index.js", "src/", "openclaw.plugin.json", "README.md"],
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "knowledge-base",
+    "distillation",
+    "rag",
+    "agent"
+  ],
+  "files": [
+    "index.js",
+    "src/",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
   "openclaw": {
-    "extensions": ["./index.js"],
+    "extensions": [
+      "./index.js"
+    ],
     "compat": {
       "pluginApi": ">=2026.3.24-beta.2",
       "minGatewayVersion": "2026.3.24-beta.2"

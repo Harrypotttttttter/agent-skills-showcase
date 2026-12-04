@@ -62,7 +62,7 @@ Agent 的能力边界由 SKILL.md 决定——一段写好的规则，能让模�
 再按三层架构分层检索，命中决策卡 D-xxx 直接给出「当时为什么没选 B」的上下文与后果，
 最后把新结论写回卡片（人确认后固化）。产出过打分（≥70 才直接引用）与 R-G-R 复核。
 
-本技能同时提供 **OpenClaw 原生插件**形态（`plugins/kb-distill-agent/`）：
+本技能同时提供 **OpenClaw 原生插件**形态（`plugins/kb-distill-agent-runtime/`）：
 五个运行时工具——`kb_model_gate`（模型选型必经路）、`kb_dev_assist`（编程大师联动）、
 `kb_score`（分类打分）、`kb_rgr`（多轮裁决）、`kb_evolve`（写回与自主升级），
 安装后由宿主直接调用，不依赖模型阅读文档。

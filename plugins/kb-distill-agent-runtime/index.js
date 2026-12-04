@@ -11,7 +11,7 @@ function text(obj) {
 }
 
 export default definePluginEntry({
-  id: "kb-distill-agent",
+  id: "kb-distill-agent-runtime",
   name: "知识库蒸馏代理",
   description: "个人/组织知识库与知识蒸馏：模型选型必经路、编程大师联动、分类打分、R-G-R 与自主升级",
   register(api) {
