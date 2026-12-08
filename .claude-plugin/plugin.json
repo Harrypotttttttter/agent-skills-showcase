@@ -1,0 +1,19 @@
+{
+  "name": "agent-skills-showcase",
+  "version": "1.0.0",
+  "description": "可直接安装的 AI Agent 技能作品集：知识库蒸馏、模型选型部署、网文质检、文案渲染、小红书运营。含 /kb-distill 蒸馏流水线命令。",
+  "author": {
+    "name": "Harrypotttttttter",
+    "url": "https://github.com/Harrypotttttttter"
+  },
+  "repository": "https://github.com/Harrypotttttttter/agent-skills-showcase",
+  "license": "MIT",
+  "keywords": [
+    "knowledge-base",
+    "distillation",
+    "agent-skill",
+    "model-deployment",
+    "dsh-plugin"
+  ],
+  "skills": "./skills"
+}
