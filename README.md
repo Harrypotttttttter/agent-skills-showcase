@@ -70,6 +70,28 @@ Agent 的能力边界由 SKILL.md 决定——一段写好的规则，能让模�
 
 ## 安装
 
+### 作为插件一键安装（DSH / Claude Code / 通用）
+
+本仓库即一个标准插件（`.claude-plugin/plugin.json` + `skills/`），已打 `dsh-plugin` 标签：
+
+```bash
+# DeepSeek Harness
+npx -y @deepseek-ai/dsh plugin add @Harrypotttttttter/agent-skills-showcase
+```
+
+```
+# Claude Code
+/plugin marketplace add Harrypotttttttter/agent-skills-showcase
+/plugin install agent-skills-showcase
+```
+
+```bash
+# 通用 Agent Skills（skills CLI）
+npx skills add Harrypotttttttter/agent-skills-showcase -g
+```
+
+### 单独安装某个技能（SkillHub）
+
 在 SkillHub 搜索技能名安装：
 
 ```bash

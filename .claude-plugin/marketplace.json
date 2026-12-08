@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agent-skills-showcase",
+  "description": "可直接安装的 AI Agent 技能作品集：知识库蒸馏、模型选型部署、网文质检、文案渲染、小红书运营。",
+  "owner": {
+    "name": "Harrypotttttttter",
+    "url": "https://github.com/Harrypotttttttter"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills-showcase",
+      "description": "多技能插件包：kb-distill-agent（知识库蒸馏）+ model-integration-expert（模型选型）+ webnovel/renderable/xhs 技能，含 /kb-distill 蒸馏流水线命令。",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
