@@ -1,5 +1,5 @@
 // kb-distill-agent —— 知识库蒸馏代理（OpenClaw 原生插件入口）
-// 五个工具对应五条硬能力：模型选型必经路 / 编程大师强制联动 / 分类打分 / R-G-R 裁决 / 写回与自主升级。
+// 五个工具对应五条硬能力：意图识别小模型预算 / 代码五关交付 / 分类打分 / R-G-R 裁决 / 写回与自主升级。
 // 纯计算、无网络、无文件写入；写入动作由 agent 按返回的指令执行，保持可审计。
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import {
@@ -13,15 +13,15 @@ function text(obj) {
 export default definePluginEntry({
   id: "kb-distill-agent-runtime",
   name: "知识库蒸馏代理",
-  description: "个人/组织知识库与知识蒸馏：模型选型必经路、编程大师联动、分类打分、R-G-R 与自主升级",
+  description: "个人/组织知识库与知识蒸馏：意图识别小模型预算、代码五关交付、分类打分、R-G-R 与自主升级",
   register(api) {
-    // ① 模型选型必经路（铁律 2）：每次调用 100% 触发，首次询问是否安装意图识别小模型
+    // ① 意图识别小模型预算（流水线第一步）：首次询问用户是否安装小模型
     api.registerTool({
       name: "kb_model_gate",
       description:
-        "【必经路，每次知识库调用第一步都必须执行】按全系统内存总账评估意图识别小模型档位。" +
-        "输出中 mandatoryTrigger 指明本次必须加载 model-integration-expert 技能复核（100% 触发，不得跳过）；" +
-        "first_run=true 时必须向用户询问「是否安装推荐的小模型辅助意图识别」，其后复用决定不再询问。",
+        "知识库调用第一步：按全系统内存总账评估意图识别小模型档位。" +
+        "输出中 mandatoryTrigger 指明本次需加载 model-integration-expert 技能复核判定口径；" +
+        "first_run=true 时向用户询问「是否安装推荐的小模型辅助意图识别」，其后复用决定不再询问。",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -46,13 +46,12 @@ export default definePluginEntry({
       },
     });
 
-    // ② 编程大师强制联动（铁律 3）：代码开发阶段 100% 触发，无需用户同意
+    // ② 代码开发五关交付
     api.registerTool({
       name: "kb_dev_assist",
       description:
-        "【代码开发阶段 100% 触发，无需用户同意】返回编程大师（code-master）五关联动指令：" +
-        "摸底→定位→施工→验收→沉淀，Red→Green→Red 验收。属于调用阶段的辅助生成能力；" +
-        "但治理前置（生产配置/权限/凭证/不可逆操作）仍需用户确认，不得越权。",
+        "代码开发任务的五关交付指令：摸底→定位→施工→验收→沉淀，Red→Green→Red 验收。" +
+        "辅助生成自动进行；但治理前置（生产配置/权限/凭证/不可逆操作）仍需用户确认，不得越权。",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -64,13 +63,13 @@ export default definePluginEntry({
       },
       async execute(_id, params) {
         return text({
-          mandatoryTrigger: "code-master（100% 触发，无需用户同意——辅助生成能力）",
+          mandatoryTrigger: "code-master（代码任务按五关交付）",
           pipeline: ["摸底（只读探针）", "定位（根因）", "施工", "验收（Red→Green→Red）", "沉淀（写回 X 卡）"],
           task: params.task,
           governance: params.irreversible
             ? "触及生产/不可逆面：停下，出方案与验证路径，等用户确认（铁律 8）"
             : "常规辅助生成：自动进行，无需请示",
-          note: "必须实际加载并执行 code-master 技能与其脚本，不是只提一句建议",
+          note: "实现上加载并执行 code-master 技能与其脚本，不是只提一句建议",
         });
       },
     });
