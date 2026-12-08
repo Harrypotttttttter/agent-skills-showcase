@@ -1,6 +1,6 @@
 {
   "name": "@harrypotttttttter/kb-distill-agent-runtime",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "个人/组织知识库与知识蒸馏代理插件：三层知识架构、分类打分、R-G-R、模型选型必经路、编程大师联动、自主升级",
   "type": "module",
   "license": "MIT",

@@ -2,7 +2,7 @@
   "id": "kb-distill-agent-runtime",
   "name": "知识库蒸馏代理（原生运行时）",
   "description": "个人/组织知识库与知识蒸馏代理：模型选型必经路、编程大师强制联动、知识分类与检索打分、R-G-R 多轮裁决、写回闭环与自主升级两档",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "categories": [
     "productivity"
   ],
